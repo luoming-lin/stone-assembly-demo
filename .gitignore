@@ -1,0 +1,19 @@
+.vercel/
+.vercel-home/
+.npm-cache/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated delivery and visual-check files
+artifacts/
+LL-stone-assembly-website.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini

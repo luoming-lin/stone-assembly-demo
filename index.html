@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stone Assembly</title><link rel="icon" href="data:,"> <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/loaders/GLTFLoader.js":"./vendor/GLTFLoader.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js"}}</script>
+</head>
+<body><main class="app-shell">
+  <div class="scene-backdrop" aria-hidden="true"></div><canvas id="scene" aria-label="3D bracelet design board"></canvas>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SL</span><div><strong>Stone Assembly</strong><span>Bracelet studio</span></div></div>
+    <div class="design-title"><span>Current design</span><strong id="design-name">Untitled Bracelet</strong></div>
+    <div class="primary-actions"><button id="save-button" class="button primary">Save</button><button id="designs-button" class="button secondary" aria-expanded="false">My Designs</button><button id="present-button" class="button secondary" aria-pressed="false">Present</button></div>
+  </header>
+  <aside class="estimate-panel" aria-label="Estimated total"><span>ESTIMATED TOTAL</span><strong id="estimated-total">$0</strong><div><span id="bead-count">0 beads</span><span id="wrist-size">Suggested wrist 13.5 cm</span></div><div id="material-summary" class="material-summary"><p>Add stones to see the material breakdown.</p></div></aside>
+  <aside id="selection-tools" class="selection-tools" hidden aria-label="Selected bead controls"><div><span>Selected bead</span><strong id="selected-name">-</strong></div><label>Diameter <input id="selected-size" type="range" min="6" max="14" step="1" value="10"><output id="selected-size-value">10 mm</output></label><p>Drag around the ring to reorder. Drag outside the board to remove.</p><div class="selection-actions"><button id="move-left" title="Move earlier" aria-label="Move earlier">←</button><button id="move-right" title="Move later" aria-label="Move later">→</button><button id="duplicate">Duplicate</button><button id="remove" class="danger">Remove</button></div></aside>
+  <aside id="saved-designs" class="saved-designs" hidden aria-label="Saved bracelet designs"><div class="drawer-head"><div><span>YOUR COLLECTION</span><h2>Saved designs</h2></div><button id="close-designs" aria-label="Close saved designs">×</button></div><div id="saved-list" class="saved-list"></div></aside>
+  <section class="board-controls" aria-label="Design board material"><span>BOARD</span><div id="board-swatches" class="board-swatches"></div></section>
+  <section id="empty-state" class="empty-state"><p>Drag a stone into the design board</p><span>Every stone snaps into the bracelet ring</span></section>
+  <section id="catalog-panel" class="catalog-panel" aria-label="Bead selection tray">
+    <div class="catalog-head"><div><span class="section-label">STONE LIBRARY</span><h1>Choose a stone</h1></div><div class="catalog-controls"><label class="search-control"><span class="sr-only">Search stones</span><input id="search" type="search" placeholder="Search name or type"></label><div id="filters" class="filters" aria-label="Filter by type"></div><label class="size-control">Default size <input id="default-size" type="range" min="6" max="14" step="1" value="10"><output id="default-size-value">10 mm</output></label><label class="button import-button" for="glb-import">Import GLB</label><input id="glb-import" class="sr-only" type="file" accept=".glb,model/gltf-binary" multiple></div></div>
+    <div id="catalog" class="catalog-list"></div><div class="catalog-foot"><span id="load-status">Preparing models</span><span>Drag into the board · Drag a bead outside to remove · Scroll to zoom</span></div>
+  </section>
+</main><script type="module" src="app.js"></script></body></html>
